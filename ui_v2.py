@@ -3,17 +3,26 @@
 # UI Renderer luokka
 #
 ######################################
-from rich.console import Console, RenderableType, Group
-from rich.console import ConsoleDimensions
-from rich.panel import Panel
-from rich.prompt import Prompt, Confirm
-from models import Player, Location, Item
-from rich.table import Table
-from rich.columns import Columns
-from rich.text import Text
-from utils import get_stardate
-from rich.style import Style
-from rich.rule import Rule
+
+try:
+    from rich.console import Console, RenderableType, Group
+    from rich.console import ConsoleDimensions
+    from rich.panel import Panel
+    from rich.prompt import Prompt
+    from models import Player, Location, Item
+    from rich.table import Table
+    from rich.columns import Columns
+    from rich.text import Text
+    from utils import get_stardate
+    from rich.style import Style
+    from rich.rule import Rule
+except ModuleNotFoundError:
+    print(f"{"="*30}")
+    print("No rich module found, use venv or install globally.")
+    print("check install.md for guidance.")
+    print(f"{"="*30}")
+    raise SystemExit
+
 
 class GameRenderer:
 
@@ -44,7 +53,7 @@ class GameRenderer:
         return Columns(col_data, expand=True)
 
     @staticmethod
-    def create_styled_str(text_to_style, style) ->Text:
+    def create_styled_str(text_to_style, style) -> Text:
         return Text(text_to_style, style)
 
     def create_table_layout(self) -> Table:
@@ -81,7 +90,7 @@ class GameRenderer:
             if item is not None:
                 items.append(Text(f"[{item.code}] ({item.icon})"
                                   f"{item.name}"))
-                
+
         data.append(Group(*items))
         return self.create_panel(Group(*data), "Room info", "Cyan", "",
                                  padding=1)
@@ -100,7 +109,7 @@ class GameRenderer:
 
         return self.create_panel(Group(*cmd_desc),
                                  title="Commands", padding=1)
-    
+
     def create_inventory_panel(self, player: Player) -> Panel:
 
         inv = []
@@ -120,18 +129,18 @@ class GameRenderer:
                 selected_item = Text(f"Looked at item {item.name}\n"
                                      f"{item.description}",
                                      justify="center")
-                data.append(Rule(Text("Selected item", style="yellow")
-                                , style="yellow"))
+                data.append(Rule(Text("Selected item", style="yellow"),
+                                 style="yellow"))
                 data.append(selected_item)
 
         inv.extend(data)
-        
+
         return self.create_panel(Group(*inv), "Inventory", "cyan")
 
     def create_panel(self, description, title: str,
                      border_style: str = "cyan",
                      subtitle: str = "", padding: int = 0,
-                     height = 17) -> Panel:
+                     height=17) -> Panel:
 
         return Panel(description, title=title,
                      border_style=border_style,
@@ -175,9 +184,9 @@ class GameRenderer:
 
     def create_main_screen(self, player: Player, loc: Location,
                            header_text: str = "",
-                           inv_panel = False,
-                           help_panel = True,
-                           logs = []):
+                           inv_panel=False,
+                           help_panel=True,
+                           logs=[]):
         grid = self.create_table_layout()
         def_header = "USS ENTERPRISE-D (NCC-1701-D) | Data | Score: "
         def_header += str(player.score)
@@ -188,15 +197,15 @@ class GameRenderer:
                         self.create_room_panel(loc),
                         (self.create_inventory_panel(player) if
                          inv_panel else self.create_log_panel(logs))]
-        
+
         grid.add_row(*main_content)
         self.elements.append(header)
         self.elements.append(grid)
-    
+
     def render_ui(self, screen: str, player: Player | None,
-                  location: Location | None, error_msg: str = "", 
-                  error_subtitle: str = "", inv_panel = False,
-                  help_panel = False, logs = []):
+                  location: Location | None, error_msg: str = "",
+                  error_subtitle: str = "", inv_panel=False,
+                  help_panel=False, logs=[]):
 
         self.elements = []
         self.clear_console()

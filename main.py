@@ -7,7 +7,6 @@
 from storage import load_world
 from game import GameManager
 from models import Player
-from ui_v2 import GameRenderer
 
 
 def main():

@@ -36,6 +36,16 @@ class Location:
             visited=data.get("visited", False)
         )
 
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "description": self.description,
+            "exits": self.exits,
+            "items": self.items,
+            "visited": self.visited
+        }
+
 
 @dataclass
 class Item:
@@ -100,3 +110,15 @@ class Player:
             score=data.get("score", 0),
             completed_tasks=list(data.get("completed_tasks", [])),
         )
+    def to_dict(self):
+
+        inv = [item_id.id for item_id in self.inventory]
+        return {
+            "name": self.name,
+            "current_location": self.current_location,
+            "inventory": inv,
+            "completed_tasks": self.completed_tasks,
+            "selected_item": self.selected_item,
+            "score": self.score
+        }
+

@@ -7,7 +7,8 @@
 from models import Player, Item, Location
 from ui_v2 import GameRenderer
 from utils import COMMANDS, MIN_TERMINAL
-
+from storage import save_game, resolve_data_path
+import json
 
 class GameManager:
     def __init__(self, items: dict, locations: dict,
@@ -41,15 +42,13 @@ class GameManager:
             err_msg += f"{self.command_error}"
             err_msg = self.ui_manager.create_styled_str(err_msg, "red")
             self.ui_manager.err_msg = err_msg
-            self.command_error  = ""
+            self.command_error = ""
         choises = None
         is_terminal_small = False
         if terminal_current_size.width < MIN_TERMINAL[0]:
             is_terminal_small = True
         if terminal_current_size.height < MIN_TERMINAL[1]:
             is_terminal_small = True
-
-
 
         success, loc = self.get_player_location_data()
         if not success or loc is None:
@@ -63,16 +62,14 @@ class GameManager:
         else:
             err_sub = f"Min/req width: {terminal_current_size.width}/"
             err_sub += f"{MIN_TERMINAL[0]}"
-            err_sub += f" - Min/req heigth: "
+            err_sub += " - Min/req heigth: "
             err_sub += f"{terminal_current_size.height}"
             err_sub += f"/{MIN_TERMINAL[1]}"
-                        
-                        
+
             self.ui_manager.render_ui("terminal_size_err", None, None,
                                       error_subtitle=err_sub)
             prompt = "Press enter to continue"
             err_screen_active = True
-            
 
         try:
             com = self.ui_manager.command_prompt(prompt, choises)
@@ -118,14 +115,14 @@ class GameManager:
     def can_go(self, loc: Location, target) -> bool:
         if loc.exits.get(target, None) is None:
             return False
-        
+
         else:
             self.player.current_location = loc.exits[target]
             return True
 
     def use_item(self, target):
 
-        used_item  = None
+        used_item = None
         for item in self.player.inventory:
             if target in item.aliases:
                 used_item = item
@@ -134,7 +131,7 @@ class GameManager:
         if used_item is not None:
             self.player.inventory.remove(used_item)
             self.player.score += used_item.points
-    
+
     def cmd_handler(self, command: str) -> str:
         loc = self.get_player_location_data()[1]
         if loc is None:
@@ -144,7 +141,7 @@ class GameManager:
         if len(cmd_args) == 0:
             return "Empty command!"
         if len(cmd_args) == 2:
-            target = cmd_args[1]        
+            target = cmd_args[1]
 
         self.logs.insert(0, f"Command: {command}")
         if len(self.logs) > 10:
@@ -152,9 +149,9 @@ class GameManager:
         match cmd_args[0]:
             case "inventory" | "i":
                 self.inventory_open = (True if self.inventory_open
-                                       == False else False)
+                                       is False else False)
             case "help" | "h":
-                self.help_panel = (True if self.help_panel == False
+                self.help_panel = (True if self.help_panel is False
                                    else False)
             case "go" | "g" if target:
                 if not self.can_go(loc, target):
@@ -171,10 +168,44 @@ class GameManager:
                 self.inventory_open = False
             case "use" | "u" if target:
                 self.use_item(target)
+            case "save":
+                save_game(self.player, self.locations)
+            case "load":
+                self.load_game()
             case _:
                 return (f"No command found or wrong number arguments: "
                         f"{cmd_args[0]}")
 
         return ""
 
+    def load_game(self):
+
+        self.player = Player("Data", "bridge", [], [], "")
+        save_path = resolve_data_path(__file__)
+        save_file = save_path / "save.json"
+
+        try:
+            with open(save_file, "r") as fh:
+                save_data = json.load(fh)
+        except FileNotFoundError:
+            return
+        except json.JSONDecodeError:
+            return
+
+        player_data = save_data.get("player", {})
+        inv = player_data.get("inventory", [])
+
+        for item_id in inv:
+            item =self.items.get(item_id, None)
+            if item is None:
+                continue
+            self.player.add_item(item)
+
+        tasks = player_data.get("completed_tasks", [])
+        self.player.score = player_data.get("score", 0)
+        self.player.selected_item = player_data.get("selected_item", "")
+        self.player.completed_tasks = tasks
         
+
+
+

@@ -277,3 +277,12 @@ Tähän tiedostoon kirjataan kaikki käyttäjän kysymykset ja tekoälyn vastauk
 ### 67. Väripalettisuositukset `rich`-käyttöliittymään (`ui_v2.py`)
 **Käyttäjä:** Näytti kuvan valmiista 3-paneelisesta käyttöliittymästä ja pyysi parempia värikoodeja (`green`/`blue`-vuorottelun tilalle).
 **Tekoäly:** Suositteli luopumaan perus-`"blue"`-väristä (liian tumma Windows PowerShellissä) ja ehdotti kahta palettia: 1) Star Trek LCARS -paletti (`gold1` / `orange1` / `medium_purple1` / `sky_blue1`), ja 2) korkeakontrastinen vuorottelu (`bright_cyan` ja `white` tai `grey82`), sekä vinkkasi korostamaan reunuksia esim. `orange1`- ja `cyan`-väreillä.
+
+
+---
+
+## 2026-11-29 — Tallennus ja lataus (`save` / `load`)
+
+### 68. `load`-komennon `AttributeError: 'list' object has no attribute 'get'` -bugin selvitys
+**Käyttäjä:** Ajoi `load`-komennon ja sai jäljityksen `AttributeError: 'list' object has no attribute 'get'` (`game.py:29`), kun `self.locations` muuttui listaksi. Kysyi mikä muuttaa sen listaksi.
+**Tekoäly:** Paikansi syyn `storage.py`:hyn ja `game.py`:hyn: 1) `save_game` tallentaa sijainnit listana sanakirjoja sanakirjan sijaan; 2) `load_game` kutsuu `load_locations(__file__, locations_data)` antaen `filepath`-parametriksi oman Python-tiedostonsa (`storage.py`); 3) `load_locations` yrittää ensin jäsentää `filepath`-tiedoston JSONina (`load_data_from_file`), mikä epäonnistuu (`success = False`), ylikirjoittaa sitten `raw_json`-muuttujan `data`-listalla ja palaa heti `if not success:`-haarasta takaisin muuntamatta listaa `Location`-sanakirjaksi (eikä `raw_json.items()` muutenkaan toimisi listalla); 4) `load_game` jättää `s`-lipun huomiotta ja palauttaa listan `game.py`:lle. Osoitti samalla piilevät jatko-ongelmat (`Player.from_dict` jättää inventaarion merkkijonoiksi `Item`-olioiden sijaan, `score` puuttuu `to_dict`:stä ja `selected_item` `from_dict`:stä, `load_game`:n `None`-paluuarvo virhetilanteessa kaataisi purun) sekä PEP 8 -rikkomukset (`flake8`: `E741` muuttujanimi `l`, `E302`, `E301`, `W292`, `W391` ja puuttuvat docstringit).

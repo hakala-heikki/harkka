@@ -6,7 +6,7 @@
 import json
 from pathlib import Path
 
-from models import Location, Item
+from models import Location, Item, Player
 
 
 def load_data_from_file(filepath: str | Path) -> tuple[bool, dict]:
@@ -115,3 +115,17 @@ def load_world(calling_path) -> tuple[bool, dict, dict]:
         return (True, loc_data, item_data)
     else:
         return (False, loc_data, item_data)
+
+def save_game(player: Player, locations):
+
+    save_path = resolve_data_path(__file__)
+    save_file = save_path / "save.json"
+    loc_data = {location.id:location.to_dict() for location in
+                locations.values()}
+    save_data = {
+        "player": player.to_dict(),
+        "locations": loc_data
+    }
+    with open(save_file, "w", encoding="UTF-8") as fh:
+        json.dump(save_data, fh)
+

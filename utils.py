@@ -4,32 +4,32 @@ from datetime import datetime, timezone
 COMMANDS = {
     "help": {
         "name": "help",
-        "description": "Print help screen",
-        "usage": "help <command>"
+        "description": "Shows help panel",
+        "usage": "help"
     },
     "go": {
         "name": "go",
-        "description": "Usage go <direction>",
+        "description": "",
         "usage": "go <direction>"
     },
     "look": {
         "name": "look",
-        "description": "Usage look <itemcode> as an example: look trc",
+        "description": "",
         "usage": "look <itemcode>"
     },
     "inventory": {
         "name": "inventory",
-        "description": "Show inventory screen",
+        "description": "Show inventory panel",
         "usage": "toggle inventory"
     },
     "take": {
         "name": "take",
-        "description": "Usage take <itemcode> as an example: take trc",
+        "description": "",
         "usage": "take <itemcode>"
     },
     "drop": {
         "name": "drop",
-        "description": "Usage drop <itemcode> as an example: drop trc",
+        "description": "",
         "usage": "drop <itemcode>"
     },
     "save": {
@@ -44,14 +44,15 @@ COMMANDS = {
     },
     "use": {
         "name": "use",
-        "description": "Usage use <itemcode> as an example: use trc",
+        "description": "",
         "usage": "use <itemcode>"
-    },"log": {
+    },
+    "log": {
         "name": "log",
         "description": "Shows captains log",
         "usage": "log"
      },
-     "quit": {
+    "quit": {
         "name": "quit",
         "description": "Quits the game",
         "usage": "quit"
