@@ -205,7 +205,11 @@ class GameManager:
         self.player.score = player_data.get("score", 0)
         self.player.selected_item = player_data.get("selected_item", "")
         self.player.completed_tasks = tasks
-        
 
+        loc_data = {}
 
+        loc_from_file =  save_data.get("locations", [])
+        for key, loc in loc_from_file.items():
+            loc_data[key] = Location.from_dict(key, loc)
 
+        self.locations = loc_data

@@ -60,7 +60,7 @@ COMMANDS = {
 
 }
 
-MIN_TERMINAL = (100, 25)
+MIN_TERMINAL = (100, 27)
 
 
 def get_stardate() -> str:

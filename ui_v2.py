@@ -140,7 +140,7 @@ class GameRenderer:
     def create_panel(self, description, title: str,
                      border_style: str = "cyan",
                      subtitle: str = "", padding: int = 0,
-                     height=17) -> Panel:
+                     height=20) -> Panel:
 
         return Panel(description, title=title,
                      border_style=border_style,
