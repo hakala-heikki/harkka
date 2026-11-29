@@ -122,19 +122,33 @@ class GameManager:
         else:
             self.player.current_location = loc.exits[target]
             return True
+
+    def use_item(self, target):
+
+        used_item  = None
+        for item in self.player.inventory:
+            if target in item.aliases:
+                used_item = item
+                break
+
+        if used_item is not None:
+            self.player.inventory.remove(used_item)
+            self.player.score += used_item.points
     
     def cmd_handler(self, command: str) -> str:
         loc = self.get_player_location_data()[1]
         if loc is None:
             return "Current location is invalid"
-        cmd_args = command.strip().split()
+        cmd_args = command.strip().lower().split()
         target = ""
         if len(cmd_args) == 0:
             return "Empty command!"
         if len(cmd_args) == 2:
             target = cmd_args[1]        
 
-        self.logs.append(f"Command {cmd_args[0]}, inputted")
+        self.logs.insert(0, f"Command: {command}")
+        if len(self.logs) > 10:
+            self.logs.pop()
         match cmd_args[0]:
             case "inventory" | "i":
                 self.inventory_open = (True if self.inventory_open
@@ -155,6 +169,8 @@ class GameManager:
                 self.drop_item(target, loc)
             case "log":
                 self.inventory_open = False
+            case "use" | "u" if target:
+                self.use_item(target)
             case _:
                 return (f"No command found or wrong number arguments: "
                         f"{cmd_args[0]}")

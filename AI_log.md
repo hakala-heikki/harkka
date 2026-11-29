@@ -269,3 +269,11 @@ Tähän tiedostoon kirjataan kaikki käyttäjän kysymykset ja tekoälyn vastauk
 ### 65. Joka toisen rivin väritys pseudokoodina (`ui_v2.py`)
 **Käyttäjä:** Pyysi pseudokoodia siihen, miten `create_help_panel`-metodissa (rivit 101–103) saa joka toisen rivin värjättyä.
 **Tekoäly:** Antoi lyhyen pseudokoodiesimerkin `enumerate`-silmukan ja jakojäännöksen (`idx % 2 == 0`) käytöstä värin valintaan. Huomautti myös samassa näkymässä näkyneestä pienestä bugista `create_room_panel`:n rivillä 87–88 (`len(loc.items) % 2` vs `len(items) == 2` ja `add_row(*items)`).
+
+### 66. Git-historian ja seurattujen tiedostojen tarkistus
+**Käyttäjä:** Kysyi, ettei gitiin mennyt salaisuuksia tai turhaa dataa.
+**Tekoäly:** Tarkisti `git status`, `git ls-files` ja `git log -n 5 --stat`. Vahvisti ettei salaisuuksia (`.env`, avaimia) eikä raskaita kansioita (`.venv`, `__pycache__`, `.pytest_cache`) ole päätynyt gitiin. Huomautti vain kahdesta pienestä siivouskohteesta: vanha `ui.py.old` ja editorikohtainen `.vscode/settings.json`.
+
+### 67. Väripalettisuositukset `rich`-käyttöliittymään (`ui_v2.py`)
+**Käyttäjä:** Näytti kuvan valmiista 3-paneelisesta käyttöliittymästä ja pyysi parempia värikoodeja (`green`/`blue`-vuorottelun tilalle).
+**Tekoäly:** Suositteli luopumaan perus-`"blue"`-väristä (liian tumma Windows PowerShellissä) ja ehdotti kahta palettia: 1) Star Trek LCARS -paletti (`gold1` / `orange1` / `medium_purple1` / `sky_blue1`), ja 2) korkeakontrastinen vuorottelu (`bright_cyan` ja `white` tai `grey82`), sekä vinkkasi korostamaan reunuksia esim. `orange1`- ja `cyan`-väreillä.

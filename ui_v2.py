@@ -93,9 +93,9 @@ class GameRenderer:
         for index, (key, val) in enumerate(self.commands.items()):
             row = f"{key:10} ->> {val.get("usage", "")}"
             if index % 2 == 0:
-                styled_row = Text(row, style="green")
+                styled_row = Text(row, style="gold1")
             else:
-                styled_row = Text(row, style="blue")
+                styled_row = Text(row, style="sky_blue1")
             cmd_desc.append(styled_row)
 
         return self.create_panel(Group(*cmd_desc),
@@ -109,9 +109,9 @@ class GameRenderer:
             row = f"[{item.code}] ({item.icon}) - {item.name}"
             styled_row = None
             if len(inv) % 2 == 0:
-                styled_row = self.create_styled_str(row, "green")
+                styled_row = self.create_styled_str(row, "gold1")
             else:
-                styled_row = self.create_styled_str(row, "blue")
+                styled_row = self.create_styled_str(row, "sky_blue1")
             inv.append(styled_row)
             if player.selected_item in item.aliases:
                 if len(data) > 0:
@@ -142,9 +142,9 @@ class GameRenderer:
         log_data = []
         for index, log in enumerate(logs):
             if index % 2 == 0:
-                log_row = Text(log, justify="center", style="green")
+                log_row = Text(log, justify="center", style="gold1")
             else:
-                log_row = Text(log, justify="center", style="blue")
+                log_row = Text(log, justify="center", style="sky_blue1")
             log_data.append(log_row)
 
         return self.create_panel(Group(*log_data), "Captains log",
@@ -164,7 +164,7 @@ class GameRenderer:
         return self.create_panel(desc,
                                  title=title,
                                  subtitle=subtitle, padding=1,
-                                 height=5)
+                                 height=5, border_style="orange1")
 
     def error_screen(self, error_msg, subtitle: str = ""):
 
@@ -179,7 +179,8 @@ class GameRenderer:
                            help_panel = True,
                            logs = []):
         grid = self.create_table_layout()
-        def_header = "USS ENTERPRISE-D (NCC-1701-D) | Data | Score: 0"
+        def_header = "USS ENTERPRISE-D (NCC-1701-D) | Data | Score: "
+        def_header += str(player.score)
         header_text = header_text or def_header
         header = self.create_header(header_text)
 
