@@ -1,0 +1,77 @@
+######################################
+#
+# UI Renderer luokka
+#
+######################################
+from rich.console import Console, RenderableType, Group
+from rich.panel import Panel
+from rich.prompt import Prompt
+from models import Player, Location, Item
+from rich.table import Table
+from rich.columns import Columns
+from rich.text import Text
+from utils import get_stardate
+
+
+class GameUI:
+    def __init__(self) -> None:
+        self.console = Console()
+        self.elements: list[RenderableType] = []
+
+    def create_command_prompt(self, msg):
+        return Prompt.ask(msg, console=self.console)
+
+    def clear_console(self):
+        self.console.clear()
+
+    def create_panel(self, description, title: str,
+                     border_style: str = "cyan",
+                     subtitle: str = "", heigth=None) -> Panel:
+
+        return Panel(description, title=title,
+                     border_style=border_style,
+                     subtitle=subtitle, height=heigth)
+
+    def create_main_layout(self, location: Location,
+                           logs: list) -> Columns:
+        stardate = get_stardate()
+        panels = [self.create_panel("",
+                                    "Tricorder Data", subtitle="V. 42"),
+                  self.create_panel("",
+                                    "Captains Logs",
+                                    subtitle=f"Stardate: {stardate}")]
+        return Columns(panels, expand=True)
+
+    def show_ui(self, screen: str, player: Player):
+
+        self.clear_console()
+        self.elements = []
+        if player is not None:
+            self.create_error_screen()
+        else:
+            match screen:
+                case "main":
+                    self.create_main_screen(player)
+
+        self.console.print(Group(*self.elements))
+
+    def create_main_screen(self,player: Player) -> None:
+        description = f"USS ENTERPRISE-D (NCC-1701-D) | {player.name}"
+        description += f" | Score: {player.score}"
+
+        header = self.create_panel(Text(description,
+                                        justify="center"), "")
+        main_content = self.create_main_layout(player.current_location, 
+                                               [])
+        self.elements.extend([header, main_content])
+
+    def create_error_screen(self):
+        panel = self.create_panel(title="Error occured",description="",
+                                  heigth=self.console.height)
+        self.elements.append(panel)
+
+    def create_tricorder_data(self, location: Location,
+                              player: Player, items: list[Item]):
+
+        data_lines = f""" {location.}
+"""

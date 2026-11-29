@@ -1,0 +1,66 @@
+{
+  "isolinear_chip": {
+    "name": "Isolinear Chip",
+    "description": "A critical optical data chip needed to restore the Main Engineering control console.",
+    "points": 20,
+    "icon": "💾",
+    "code": "ISC",
+    "aliases": ["isc", "chip", "isolinear", "isolinear chip", "isolinear_chip"]
+  },
+  "hydrospanner": {
+    "name": "Hydrospanner",
+    "description": "A standard Starfleet engineering tool used to calibrate and secure warp core components.",
+    "points": 15,
+    "icon": "🔧",
+    "code": "HDS",
+    "aliases": ["hds", "spanner", "hydrospanner", "hydro"]
+  },
+  "dilithium_crystal": {
+    "name": "Dilithium Crystal",
+    "description": "A pristine dilithium crystal, essential for regulating the matter-antimatter reaction in the Warp Core.",
+    "points": 25,
+    "icon": "💎",
+    "code": "DLC",
+    "aliases": ["dlc", "crystal", "dilithium", "dilithium crystal", "dilithium_crystal"]
+  },
+  "earl_grey": {
+    "name": "Earl Grey Tea (Hot)",
+    "description": "A steaming cup of Tea, Earl Grey, Hot. Captain Picard's favorite.",
+    "points": 15,
+    "icon": "☕",
+    "code": "EGT",
+    "aliases": ["egt", "tea", "earl", "earl grey", "earl_grey", "cup"]
+  },
+  "medical_tricorder": {
+    "name": "Medical Tricorder",
+    "description": "A handheld medical scanner used to analyze biological anomalies and synthesize antidotes.",
+    "points": 10,
+    "icon": "🩺",
+    "code": "MTR",
+    "aliases": ["mtr", "med", "medical", "medtricorder", "medical tricorder", "medical_tricorder"]
+  },
+  "tricorder": {
+    "name": "Tricorder",
+    "description": "A standard Starfleet science tricorder for scanning ship systems and structural integrity.",
+    "points": 5,
+    "icon": "📡",
+    "code": "TRC",
+    "aliases": ["trc", "tricorder", "tri", "scanner"]
+  },
+  "padd": {
+    "name": "Captain's PADD",
+    "description": "A Personal Access Display Device containing Chief Engineer's notes: 'Check Cargo Bay, Shuttlebay, and Jefferies Tube for missing core parts.'",
+    "points": 5,
+    "icon": "📋",
+    "code": "PAD",
+    "aliases": ["pad", "padd", "notes"]
+  },
+  "phaser": {
+    "name": "Type-2 Phaser",
+    "description": "A standard Starfleet handheld phaser, currently set to stun.",
+    "points": 5,
+    "icon": "⚡",
+    "code": "PHS",
+    "aliases": ["phs", "phaser", "gun", "weapon"]
+  }
+}

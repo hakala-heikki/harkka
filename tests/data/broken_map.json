@@ -1,0 +1,7 @@
+{
+  "bridge": {
+    "name": "Bridge",
+    "description": "Rikkinäinen JSON-testitiedosto ilman sulkevaa aaltosulkua"
+    "exits": {
+      "north": "nowhere"
+    }

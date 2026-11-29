@@ -1,0 +1,9 @@
+{
+  "bridge": {
+    "name": "Bridge",
+    "exits": {
+      "north": "nowhere"
+    },
+    "items": []
+  }
+}
